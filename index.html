@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0e0f">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Форма">
+<title>Форма · Дневник веса и калорий</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6fa;color:#202035;font:16px Arial,sans-serif;--p:#6645e7;--line:#e6e6ef}button,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;font-weight:600;padding:0}button:hover{filter:brightness(.93);color:var(--p)}svg{vertical-align:middle}header{background:white;border-bottom:1px solid var(--line)}main,.bar{width:min(1060px,92%);margin:auto}.bar,.row,nav,.group,.field,.date{display:flex;align-items:center}.row,.bar{justify-content:space-between;gap:12px}.bar{height:76px}.brand{font-size:25px;letter-spacing:-1px;font-weight:800;display:flex;align-items:center;gap:9px}nav{height:100%;margin-right:auto;margin-left:46px;gap:30px}nav button{height:100%;font-size:15px;color:#75758b;border-bottom:3px solid transparent;padding-top:3px}nav .active{border-color:var(--p);color:var(--p)}.icon,.date{background:white;border:1px solid var(--line);border-radius:13px;height:42px;padding:0 12px}.icon{width:42px;padding:0}h1{font-size:34px;letter-spacing:-1.4px;margin:0}h2{font-size:21px;margin:0;letter-spacing:-.6px}.heading{margin:34px 0 22px}.date{gap:12px;font-size:14px;font-weight:bold;position:relative}.date label{position:relative;cursor:pointer}.date input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.date input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}.date button:disabled{opacity:.24;cursor:default}.top{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}section,dialog{background:white;border:1px solid var(--line);padding:26px;border-radius:24px;box-shadow:0 4px 14px #28245204}.hero{background:#6746df;position:relative;isolation:isolate;color:white;overflow:hidden;border:none;padding:29px}.mount{position:absolute;width:100%;height:100%;inset:0;z-index:-1}.hero button{color:white;background:#ffffff24;border-radius:50%;width:34px;height:34px}.big{font-size:62px;font-weight:700;letter-spacing:-3px;margin:14px 0 5px}.big small{font-size:24px;letter-spacing:0}.hero p{font-size:15px;margin:0;color:#f2edff}.goal{position:absolute;bottom:24px;left:29px;font-weight:600;display:flex;gap:9px;align-items:center}.group{gap:8px}.field{border:1px solid #dedee9;background:#fafafd;border-radius:14px;padding:0 14px;gap:8px;color:#74748a;min-width:0;height:58px}.field:focus-within{outline:2px solid var(--p)}input{min-width:0;width:100%;background:none;border:none;outline:none;font-size:23px;font-weight:bold;color:#262538}input::placeholder{color:#a1a1b4}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 20px}.fields>div{min-width:0}.caption{font-size:14px;font-weight:600;margin-bottom:12px;height:24px;display:flex;align-items:center;gap:6px;white-space:nowrap}.purple,.caption svg{color:var(--p)}.orange svg{color:#ef8043}.seg{display:flex;padding:4px;background:#f2f2f8;border-radius:12px;gap:2px}.seg button{padding:8px 13px;font-size:14px;color:#68687d;border-radius:9px}.seg .active{background:white;box-shadow:0 1px 5px #22224618;color:var(--p)}.mini{padding:2px;margin-left:auto;border-radius:8px}.mini button{padding:5px 7px;font-size:12px;border-radius:6px}.primary{background:var(--p);color:white!important;width:100%;padding:15px;border-radius:14px}.chart{margin:20px 0 32px}.stats{display:flex;gap:42px;margin:24px 0 12px}.stats strong{display:block;font-size:22px;margin-top:6px;color:#242439}.muted,.stats,footer{font-size:14px;color:#73738a}.plot{position:relative;height:185px}.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}.empty span{background:#fff;padding:12px;color:#75758b;font-size:15px;line-height:1.6}.empty b{color:#343449;font-size:17px}.plot svg{overflow:visible}dialog{width:min(420px,94%);color:inherit}dialog::backdrop{background:#19133866}.line{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.3fr 1fr 1fr 32px;text-align:left;align-items:center;width:100%;font-size:15px}footer{margin:22px 0 40px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#242339;color:white;border-radius:14px;padding:14px 20px;z-index:3;width:max-content;max-width:94%}[hidden]{display:none!important}.danger{color:#ba3749;font-size:14px}#err{color:#ba3749;font-size:14px;margin-top:8px}
+@media(max-width:990px){.top{grid-template-columns: .85fr 1.3fr}.fields{gap:10px}.caption{flex-wrap:wrap;height:auto}.mini{margin:0}.fields>div{display:flex;flex-direction:column;justify-content:space-between}}
+@media(max-width:790px){.bar{height:64px}.brand{font-size:21px}nav{margin:0;gap:16px}nav button{font-size:14px}.heading{margin:24px 0 16px}h1{font-size:26px}.top{grid-template-columns:1fr;gap:14px}.hero{height:180px;padding:18px 20px}.goal{bottom:16px;left:20px;font-size:14px}.big{font-size:42px;margin:3px 0}.big small{font-size:19px}.hero p{font-size:13px}section{padding:20px;border-radius:20px}.chart{margin-top:14px}.chart>.row{flex-wrap:wrap}.fields{margin:18px 0}.field{padding:0 9px;font-size:14px;height:52px}.caption{font-size:14px}.seg:not(.mini) button{padding:7px 9px}.date{gap:6px;padding:0 7px}.stats{gap:24px}.stats strong{font-size:18px}.line{font-size:13px}.icon{width:36px;height:36px}.plot{height:155px}h2{font-size:19px}}
+@media(max-width:520px){.heading{flex-wrap:wrap}.chart>.row{gap:14px}.chart .seg{flex:1}.seg:not(.mini) button{flex:1;white-space:nowrap}.mini{margin-top:3px}.caption{margin-bottom:8px}.stats{font-size:13px}.date{font-size:13px}.brand{gap:4px}nav{gap:12px}.line{grid-template-columns:1.2fr 1fr 1fr 22px}}
+:root{color-scheme:dark}
+body{background:#0c0e0f;color:#f6f7f7;--p:#c0fc44;--line:#2b2e30}
+header{background:#101213}.brand{font-weight:950;letter-spacing:-1.4px;font-style:italic}
+nav button,.seg button,.stats,.muted,footer,.field{color:#adb2b6}
+section,dialog,.icon,.date,.empty span{background:#181b1d;color:#f2f4f4}
+section,dialog{border-radius:19px}
+h1{font-weight:900;text-transform:uppercase;font-style:italic;letter-spacing:-1.7px}
+h2{font-weight:750}
+input,.stats strong,.empty b{color:#fafafa}
+input::placeholder{color:#84898b}
+.seg,.field{background:#101213;border-color:#383c3f}
+.seg .active{color:var(--p);background:#2b3031}
+.primary{color:#101210!important;font-weight:800;border-radius:12px}
+.hero{background:linear-gradient(115deg,#cdff66,#b5ee34);color:#11150a}
+.hero:before{position:absolute;content:"";inset:0;z-index:-2;background:repeating-linear-gradient(115deg,transparent 0 9px,#23370020 9px 11px);mask-image:linear-gradient(100deg,transparent 32%,black)}
+.hero button{color:#111;background:#ffffffb0}
+.hero p{color:#354414;font-weight:500;font-size:14px;max-width:52%}
+.big{font-size:clamp(55px,5.6vw,82px);font-style:italic;letter-spacing:-4px;font-weight:950;margin:9px 0 0}
+.plate{position:absolute;z-index:-1;right:-11%;top:7%;width:64%;filter:drop-shadow(-9px 15px 10px #18301066)}
+.goal{font-weight:750}
+#install{display:flex;align-items:center;gap:8px;color:var(--p);font-size:14px;padding:10px}
+#help p{line-height:1.55;color:#ccc}#help b{color:var(--p)}
+#toast{background:var(--p);color:#121415;font-weight:bold}
+#err{color:#ffa882}
+@media(max-width:990px) and (min-width:791px){.plate{top:22%;right:-20%;width:74%}.hero{padding:24px 19px}.goal{left:19px}.hero p{max-width:56%}}
+@media(max-width:790px){.plate{height:128%;width:auto;top:1%;right:-26px}.big{font-size:46px;margin:3px 0}.hero p{font-size:13px}.hero h2{font-size:17px}.goal{left:20px}.heading h1{font-size:23px;letter-spacing:-1px}.heading{gap:5px}.date{padding:0 5px}.brand{font-size:18px}.brand svg{width:25px}#install{padding:4px}#install span{display:none}.bar{gap:5px}.group{gap:5px}.chart h2{width:100%}.chart .seg{flex:1}.chart .seg button{flex:1}}
+@media(max-width:480px){.plate{width:63%;height:auto;top:9%;right:-12%}.date label span:first-child{display:none}.hero p{max-width:54%}.hero{height:192px}.goal{font-size:13px}.heading h1{font-size:21px}.date{gap:2px}.caption{align-content:flex-start}.fields>div{justify-content:flex-end}.caption{flex:1}.caption>label{display:block;width:100%}.chart .seg button{padding:8px 6px!important;font-size:13px}.chart>.row{gap:8px}.stats{gap:12px}.stats>div{flex:1}}
+@media(max-width:370px){.brand{font-size:0}nav{margin-right:auto;margin-left:6px}.chart>.row{display:grid;grid-template-columns:1fr}.heading h1{font-size:19px}.heading{flex-wrap:wrap}.field{font-size:13px;gap:3px}.mini button{padding:5px 4px}}
+</style>
+<header><div class="bar"><div class="brand"><svg width="33" height="30" viewBox="0 0 33 30" fill="#c0fc44"><path d="M0 27 10 4h7L7 27zm10 0L20 4h7L17 27zm10 0 7-16 4 9-3 7z"/></svg>FORMA</div><nav><button id="home" class="active">Дневник</button><button id="historyTab">История</button></nav><div class="group"><button id="install" aria-label="Установить приложение" title="Установить приложение"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Установить</span></button><button class="icon" data-i="settings" aria-label="Настройки" id="settings"></button></div></div></header>
+<main>
+<div id="diary">
+<div class="row heading"><h1>Мой дневник</h1><div class="date"><button data-i="left" aria-label="Предыдущий день" id="prev"></button><label><span data-i="calendar"></span> <span id="day"></span><input type="date" id="date" aria-label="Дата записи"></label><button data-i="right" aria-label="Следующий день" id="next"></button></div></div>
+<div class="top">
+<section class="hero">
+<svg class="plate" viewBox="0 0 300 300" aria-hidden="true">
+<defs>
+ <linearGradient id="rim" x2=".27" y2="1"><stop stop-color="#0a0b0c"/><stop offset=".16" stop-color="#767c7c"/><stop offset=".32" stop-color="#303235"/><stop offset=".76" stop-color="#111214"/><stop offset="1" stop-color="#050607"/></linearGradient>
+ <linearGradient id="steel" x2=".55" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#626663"/><stop offset=".49" stop-color="#f0f1ec"/><stop offset=".56" stop-color="#777"/><stop offset=".81" stop-color="#242528"/><stop offset="1" stop-color="#ddd"/></linearGradient>
+ <radialGradient id="face" cx=".3" cy=".04" r="1"><stop stop-color="#424547"/><stop offset="1" stop-color="#101114"/></radialGradient>
+ <path id="arc" d="M55 150a95 95 0 0 1 190 0"/>
+ <path id="arc2" d="M258 150a108 108 0 0 1-216 0"/>
+ <filter id="grain"><feTurbulence baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<g transform="rotate(-24 150 150) translate(22 0) scale(.85 1)">
+ <path d="M147 9h32a141 141 0 1 1 0 282h-32Z" fill="url(#rim)"/>
+ <g cx="150" cy="150" transform="translate(150 150)">
+ <circle r="141" fill="url(#face)" stroke="#656969" stroke-width="2"/>
+ <circle r="134" fill="none" stroke="#17191c" stroke-width="4"/>
+ <circle r="128" fill="url(#rim)"/><circle r="124" fill="url(#face)"/>
+ <circle r="72" fill="#0a0a0a" stroke="#4b4e4e" stroke-width="2"/>
+ <circle r="67" fill="url(#rim)"/><circle r="62" fill="url(#face)"/>
+ <circle r="39" fill="#111"/><circle r="35" fill="url(#steel)"/><circle r="26" fill="url(#rim)"/><ellipse cx="7" cy="1" rx="18" ry="24" fill="#a1d334"/>
+ <circle r="98" fill="none" stroke="#c0fc44" stroke-width="4" stroke-dasharray="33 275" transform="rotate(-10)"/>
+ </g>
+ <g fill="#defd91" text-anchor="middle" font-size="29" font-weight="1000" letter-spacing="5"><text><textPath href="#arc" startOffset="50%">FORMA</textPath></text><text><textPath href="#arc2" startOffset="50%">20 KG</textPath></text></g>
+ <circle cx="150" cy="150" r="116" filter="url(#grain)" opacity=".11"/>
+</g></svg>
+
+<div class="row"><h2>Цель по весу</h2><button id="edit" data-i="pen" aria-label="Изменить цели"></button></div>
+<div class="big"><span id="target"></span> <small>кг</small></div><p id="distance"></p><div class="goal"><span data-i="fire"></span><span id="daily"></span></div>
+</section>
+<section><form id="form"><div class="row"><h2>Запись за день</h2><button type="button" id="today" class="purple" hidden>Сегодня</button></div>
+<div class="fields"><div><label class="caption" for="weight"><span data-i="scale"></span>Вес утром</label><label class="field"><input id="weight" inputmode="decimal" placeholder="0,0" maxlength="6">кг</label></div>
+<div><div class="caption orange"><label for="cal"><span data-i="fire"></span> Калории</label><div class="seg mini"><button type="button" id="yesterday">Вчера</button><button type="button" id="same">Сегодня</button></div></div><label class="field"><input id="cal" inputmode="numeric" placeholder="0" maxlength="5">ккал</label></div></div>
+<button class="primary" id="save">Сохранить запись</button><div id="err" role="alert"></div></form></section>
+</div>
+<section class="chart"><div class="row"><h2>Динамика</h2><div class="seg"><button id="w">Вес</button><button id="c">Калории</button></div><div class="seg" id="period"><button>7 дней</button><button>30 дней</button><button>90 дней</button></div></div>
+<div class="stats"><div id="avg"></div><div id="delta"></div></div><div class="plot" id="plot"></div></section>
+</div>
+<div id="historyView" hidden><div class="row heading"><h1>История</h1><button class="purple" id="csv">Скачать CSV</button></div><section id="list"></section></div>
+<footer>Записи хранятся в этом браузере на устройстве.</footer></main>
+<dialog id="help"><h2>Установить «Форму»</h2>
+<p><b>Android</b><br>Открой ссылку в Chrome. В меню ⋮ выбери «Добавить на главный экран», затем «Установить».</p>
+<p><b>iPhone</b><br>Открой ссылку в Safari. Нажми «Поделиться», затем «На экран Домой». Включи «Открывать как веб-приложение», если этот пункт доступен, и нажми «Добавить».</p>
+<p class="muted">Начни вести дневник после установки. У приложения может быть отдельное хранилище записей.</p>
+<button class="primary" id="dismiss">Понятно</button></dialog><dialog id="modal"><form id="goals"><div class="row"><h2>Мои цели</h2><button type="button" id="closeModal" data-i="close" aria-label="Закрыть"></button></div><div class="fields"><div><label for="gw" class="caption">Вес</label><label class="field"><input required type="number" step=".01" min="1" max="999" id="gw">кг</label></div><div><label for="gc" class="caption">Калории в день</label><label class="field"><input required type="number" min="1" max="99999" id="gc">ккал</label></div></div><button class="primary">Сохранить цели</button></form></dialog>
+<div role="status" id="toast" hidden></div>
+<script src="app.js"></script></html>

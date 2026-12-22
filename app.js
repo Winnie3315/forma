@@ -90,26 +90,6 @@ $('home').onclick=()=>view(false);$('historyTab').onclick=()=>view(true)
 $('csv').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffДата;Вес (кг);Калории (ккал)\r\n'+dates().reverse().map(d=>[d,String(db.rows[d].w??'').replace('.',','),db.rows[d].c??''].join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='forma-'+now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 openDay(now(),-1)
 
-let installEvent
-const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone
-$('install').hidden=installed()
-window.addEventListener('beforeinstallprompt',event=>{
-  event.preventDefault()
-  installEvent=event
-  $('install').hidden=false
-})
-$('install').onclick=async()=>{
-  if(!installEvent)return $('help').showModal()
-  let event=installEvent
-  installEvent=null
-  try{await event.prompt();await event.userChoice}catch{$('help').showModal()}
-}
-$('dismiss').onclick=()=>$('help').close()
-window.addEventListener('appinstalled',()=>{
-  $('install').hidden=true
-  $('help').close()
-  toast('Форма установлена')
-})
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>console.warn('Офлайн-режим недоступен'))
 let calendarDay=now()
 function rollover(){
